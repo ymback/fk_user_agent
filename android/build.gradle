@@ -1,34 +1,22 @@
-group 'io.flutterfastkit.fk_user_agent'
-version '2.0.0'
-
-buildscript {
-    repositories {
-        google()
-        jcenter()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:3.5.4'
-    }
+plugins {
+    id 'com.android.library'
 }
-
-rootProject.allprojects {
-    repositories {
-        google()
-        jcenter()
-    }
-}
-
-apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 30
+    namespace "io.flutterfastkit.fk_user_agent"
+
+    compileSdk 34
 
     defaultConfig {
-        minSdkVersion 16
+        minSdk 16
     }
 
-    lintOptions {
+    lint {
         disable 'InvalidPackage'
     }
+}
+
+repositories {
+    google()
+    mavenCentral()
 }
